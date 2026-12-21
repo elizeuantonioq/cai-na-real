@@ -21,6 +21,15 @@ O Barganha.io é um protótipo full stack de comparação de preços. Você busc
 > [!NOTE]
 > **Os dados são de demonstração.** Os produtos, lojas e preços são fictícios e ficam salvos no banco local. O projeto ainda não consulta lojas reais, não atualiza preços sozinho, não tem contas de usuário e não envia alertas.
 
+## Em desenvolvimento: detector de promoção falsa
+
+O projeto está mudando de direção. A próxima versão vai acompanhar o preço de anúncios do Mercado Livre todos os dias, pela API oficial e só com acesso de leitura, e mostrar quais promoções são reais e quais tiveram o preço inflado antes do desconto.
+
+- [ ] Integração com a API do Mercado Livre
+- [ ] Coleta automática diária de preços
+- [ ] Site no ar
+- [ ] Ranking público de promoções falsas
+
 ## Funcionalidades
 
 - **Busca** por nome do produto, modelo, categoria ou loja.
