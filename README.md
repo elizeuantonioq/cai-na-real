@@ -18,7 +18,7 @@
 
 O Cai na Real ajuda você a descobrir a sua própria inflação. A ideia é registrar as compras de mercado e ver quanto subiu cada produto, em qual mercado ele sai mais barato e se o preço de hoje está caro comparado ao que você já pagou.
 
-> [!NOTE]
+
 > **O projeto está em transição.** Ele começou como um comparador de preços entre lojas chamado Barganha.io. A API de compras já funciona, mas a tela ainda mostra a versão antiga, com produtos e preços fictícios.
 
 ## Em desenvolvimento
