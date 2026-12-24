@@ -7,10 +7,8 @@ function Header() {
         </a>
 
         <nav className="hidden gap-7 text-sm text-slate-400 md:flex">
-          <a href="#monitor" className="transition hover:text-[#b8f22d]">Monitor</a>
           <a href="#compras" className="transition hover:text-[#b8f22d]">Compras</a>
           <a href="#produtos" className="transition hover:text-[#b8f22d]">Produtos</a>
-          <a href="#ofertas" className="transition hover:text-[#b8f22d]">Ofertas</a>
         </nav>
       </div>
     </header>

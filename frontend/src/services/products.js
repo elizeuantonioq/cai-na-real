@@ -6,9 +6,8 @@ export async function fetchProducts() {
   return response.json();
 }
 
-/** `resource` é "products" (suas compras) ou "offers" (ofertas de exemplo). */
-export async function fetchPriceHistory(resource, productId) {
-  const response = await fetch(`${API_URL}/api/${resource}/${productId}/history/`);
+export async function fetchPriceHistory(productId) {
+  const response = await fetch(`${API_URL}/api/products/${productId}/history/`);
 
   if (!response.ok) {
     throw new Error("Não foi possível buscar o histórico de preços.");

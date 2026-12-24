@@ -18,35 +18,22 @@
 
 O Cai na Real ajuda você a descobrir a sua própria inflação. A ideia é registrar as compras de mercado e ver quanto subiu cada produto, em qual mercado ele sai mais barato e se o preço de hoje está caro comparado ao que você já pagou.
 
-
-> **O projeto está em transição.** Ele começou como um comparador de preços entre lojas chamado Barganha.io. A API de compras já funciona, mas a tela ainda mostra a versão antiga, com produtos e preços fictícios.
-
 ## Em desenvolvimento
 
 - [x] API para cadastrar compras e ver o histórico de preços por mercado
-- [ ] Tela para cadastrar e listar as compras
-- [ ] Tela de produtos com a variação de preço
+- [x] Tela para cadastrar e listar as compras
+- [x] Tela de produtos com a variação de preço
 - [ ] Leitura do texto da nota fiscal (NFC-e)
 - [ ] Inflação pessoal comparada com o IPCA
 - [ ] Site no ar
 
 ## Funcionalidades
 
-**API de compras (versão nova)**
-
-- Cadastro de compras com mercado, data, quantidade e preço de cada item.
-- Variação entre o primeiro e o último preço de cada produto.
-- Histórico de preços por mercado.
-
-**Tela atual (versão antiga, com dados de demonstração)**
-
-- **Busca** por nome do produto, modelo, categoria ou loja.
-- **Comparação entre lojas**, com as ofertas ordenadas do menor para o maior preço e a diferença de cada uma para a mais barata.
-- **Economia calculada** em relação ao preço anterior (valor e percentual).
-- **Destaque** para o produto com o maior desconto.
-- **Histórico de preços** com gráfico por loja (Recharts). Toda mudança de preço de uma oferta é registrada automaticamente.
-- **Filtro por categoria** e **favoritos**, que ficam salvos no navegador (`localStorage`).
-- **Painel administrativo do Django** para cadastrar produtos e ofertas e consultar o histórico.
+- **Cadastro de compras** com mercado, data, quantidade e preço de cada item.
+- **Lista das compras**, com os itens e o total de cada uma.
+- **Variação de preço** de cada produto, da primeira à última compra.
+- **Histórico de preços** com gráfico por mercado (Recharts).
+- **Painel administrativo do Django** para consultar e corrigir as compras.
 
 ## Tecnologias
 
@@ -62,12 +49,12 @@ O Cai na Real ajuda você a descobrir a sua própria inflação. A ideia é regi
 cai-na-real/
 ├── backend/
 │   ├── config/            # settings, urls, wsgi/asgi
-│   ├── purchases/         # compras: modelos, API, admin e testes
-│   └── promo_alerts/      # versão antiga: ofertas e dados de demonstração
+│   └── purchases/         # compras: modelos, API, admin e testes
 ├── frontend/
 │   └── src/
-│       ├── components/    # Header, SearchForm, OfferRow, PriceHistoryChart...
-│       └── services/      # chamadas à API (offers.js)
+│       ├── components/    # PurchaseForm, ProductRow, PriceHistoryChart...
+│       ├── services/      # chamadas à API
+│       └── utils/         # cálculos e testes
 └── requirements.txt
 ```
 
@@ -84,11 +71,8 @@ python -m venv .venv
 .\.venv\Scripts\Activate.ps1
 pip install -r requirements.txt
 python backend/manage.py migrate
-python backend/manage.py load_demo_products
 python backend/manage.py runserver
 ```
-
-> O comando `load_demo_products` cadastra os produtos de exemplo. Sem ele, a busca não retorna nada. Pode rodar de novo sem problemas: ele atualiza os dados e mantém o histórico.
 
 <details>
 <summary>Usando Git Bash</summary>
@@ -97,7 +81,6 @@ python backend/manage.py runserver
 python -m venv .venv
 ./.venv/Scripts/python.exe -m pip install -r requirements.txt
 ./.venv/Scripts/python.exe backend/manage.py migrate
-./.venv/Scripts/python.exe backend/manage.py load_demo_products
 ./.venv/Scripts/python.exe backend/manage.py runserver
 ```
 
@@ -123,7 +106,7 @@ Abra **http://localhost:5173**.
 python backend/manage.py createsuperuser
 ```
 
-Depois acesse **http://127.0.0.1:8000/admin/**. Ao alterar o preço de uma oferta por lá, um novo ponto aparece no histórico.
+Depois acesse **http://127.0.0.1:8000/admin/**.
 
 ## API
 
@@ -131,15 +114,12 @@ URL base: `http://127.0.0.1:8000/api`
 
 | Método | Rota                             | Descrição                                                        |
 | ------ | -------------------------------- | ---------------------------------------------------------------- |
-| GET    | `/health/`                       | Verifica se a API está no ar                                     |
-| GET    | `/offers/search/?q=<termo>`      | Busca produtos por nome, modelo, categoria ou loja (sem `q`, retorna todos) |
-| GET    | `/offers/<id>/history/`          | Histórico de preços do produto, agrupado por loja                |
 | GET, POST | `/purchases/`                 | Lista as compras ou cadastra uma nova                            |
 | GET, DELETE | `/purchases/<id>/`          | Mostra ou apaga uma compra                                       |
 | GET    | `/products/`                     | Produtos comprados, com primeiro preço, último preço e variação  |
 | GET    | `/products/<id>/history/`        | Preços do produto, agrupados por mercado                         |
 
-Exemplo: `http://127.0.0.1:8000/api/offers/search/?q=monitor`
+Exemplo: `http://127.0.0.1:8000/api/products/`
 
 ## Configuração
 
@@ -158,13 +138,14 @@ As variáveis do Django são lidas do ambiente. Para o frontend, crie `frontend/
 ## Testes
 
 ```powershell
-python backend/manage.py test promo_alerts purchases
+python backend/manage.py test purchases
 cd frontend
+npm test
 npm run lint
 npm run build
 ```
 
-Os testes do backend cobrem o cadastro de compras, a busca, a ordenação das ofertas, o registro automático do histórico, o endpoint de histórico e o comando de dados de demonstração.
+Os testes do backend cobrem o cadastro e a exclusão de compras, a variação e o histórico de preços. Os do frontend cobrem os cálculos da tela.
 
 ## Antes de publicar
 

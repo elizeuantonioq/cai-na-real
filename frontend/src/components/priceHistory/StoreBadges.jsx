@@ -1,6 +1,6 @@
 import { storeColor } from "../../utils/priceHistory";
 
-// Bolinha com a cor da loja
+// Bolinha com a cor do mercado
 export function StoreKey({ store }) {
   return (
     <span

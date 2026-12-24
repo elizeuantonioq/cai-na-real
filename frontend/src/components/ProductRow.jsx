@@ -64,7 +64,7 @@ function ProductRow({ product, version, isExpanded, onToggle }) {
       {isExpanded && (
         <div className="px-2 pb-4 sm:px-5">
           {/* A key recarrega o gráfico quando uma compra é salva ou apagada. */}
-          <PriceHistoryChart key={version} resource="products" productId={product.id} />
+          <PriceHistoryChart key={version} productId={product.id} />
         </div>
       )}
     </li>

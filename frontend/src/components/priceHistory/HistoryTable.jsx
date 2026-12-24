@@ -16,11 +16,11 @@ function HistoryTable({ stores }) {
   return (
     <div className="max-h-64 overflow-y-auto">
       <table className="w-full text-left text-xs">
-        <caption className="sr-only">Registros de preço por loja</caption>
+        <caption className="sr-only">Registros de preço por mercado</caption>
         <thead className="sticky top-0 bg-[#0d1117] text-[11px] text-slate-500">
           <tr>
             <th className="py-2 pr-4 font-normal">Data</th>
-            <th className="py-2 pr-4 font-normal">Loja</th>
+            <th className="py-2 pr-4 font-normal">Mercado</th>
             <th className="py-2 pr-4 text-right font-normal">Preço</th>
             <th className="py-2 text-right font-normal">Variação</th>
           </tr>

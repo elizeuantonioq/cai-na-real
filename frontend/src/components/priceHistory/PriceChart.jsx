@@ -18,7 +18,7 @@ import {
 } from "../../utils/priceHistory";
 import ChartTooltip from "./ChartTooltip";
 
-// O gráfico em si: uma linha em degrau por loja
+// O gráfico em si: uma linha em degrau por mercado
 function PriceChart({ chart, stores }) {
   const { rows, current, timeTicks, priceTicks } = chart;
   const lastIndex = rows.length - 1;
@@ -26,7 +26,7 @@ function PriceChart({ chart, stores }) {
   const hasComparison = current.length > 1;
   const gradientId = useId();
 
-  // A loja mais barata é desenhada por último (por cima) e ganha a área preenchida.
+  // O mercado mais barato é desenhado por último (por cima) e ganha a área preenchida.
   const drawOrder = [...current].reverse().map((item) => item.store);
 
   return (

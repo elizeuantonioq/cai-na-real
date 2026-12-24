@@ -11,16 +11,13 @@ export const GRID = "rgba(255, 255, 255, 0.07)";
 export const MUTED = "#7d8590";
 export const PRICE_UP = "#ec835a";
 
-// As lojas de exemplo têm cor fixa. Paleta validada para daltonismo no fundo escuro; o nome
-// da loja na legenda e no tooltip é a codificação secundária.
-const STORE_COLORS = {
-  Amazon: "#3987e5",
-  "KaBuM!": "#d95926",
-  Magalu: "#199e70",
-  "Mercado Livre": "#c98500",
-};
+// As 4 primeiras foram validadas para daltonismo no fundo escuro; o nome na legenda
+// e no tooltip é a codificação secundária.
 const MARKET_COLORS = [
-  ...Object.values(STORE_COLORS),
+  "#3987e5",
+  "#d95926",
+  "#199e70",
+  "#c98500",
   "#d55181",
   "#0ca30c",
   "#9085e9",
@@ -31,8 +28,6 @@ const marketColors = new Map();
 // Cada mercado novo pega a próxima cor livre e fica com ela até recarregar a página.
 // shortcut: a partir do 9º mercado as cores se repetem; aumentar a paleta se precisar.
 export function storeColor(store) {
-  if (STORE_COLORS[store]) return STORE_COLORS[store];
-
   if (!marketColors.has(store)) {
     marketColors.set(store, MARKET_COLORS[marketColors.size % MARKET_COLORS.length]);
   }
@@ -44,12 +39,6 @@ export const PERIODS = [
   { id: "90d", label: "90 dias", days: 90 },
   { id: "1y", label: "1 ano", days: 365 },
 ];
-
-export const VERDICT_STYLES = {
-  good: { icon: "✓", color: ACCENT },
-  neutral: { icon: "•", color: "#94a3b8" },
-  bad: { icon: "▲", color: PRICE_UP },
-};
 
 // Formatadores de preço e data
 export const priceFormatter = new Intl.NumberFormat("pt-BR", {
@@ -83,14 +72,14 @@ function formatMonth(time) {
 }
 
 // Agrupar por minuto evita pontos repetidos
-// (ex.: lojas registradas com milissegundos de diferença).
+// (ex.: o mesmo produto duas vezes na mesma compra).
 export const toMinute = (time) => Math.floor(time / MINUTE) * MINUTE;
 
 /**
  * Uma linha por minuto com registro.
- * - `prices`: último preço conhecido de cada loja (o preço vale até mudar),
+ * - `prices`: último preço conhecido de cada mercado (o preço vale até mudar),
  *   usado no tooltip e nos resumos.
- * - `line`: só os preços registrados naquele minuto; cada loja liga apenas os
+ * - `line`: só os preços registrados naquele minuto; cada mercado liga apenas os
  *   próprios registros no gráfico.
  */
 export function buildRows(stores) {
@@ -199,61 +188,6 @@ function buildTimeTicks(rows) {
   return labels;
 }
 
-// Média do menor preço ponderada pelo tempo que cada preço durou.
-function averagePrice(points) {
-  let weighted = 0;
-  let total = 0;
-
-  points.slice(0, -1).forEach((point, index) => {
-    const duration = points[index + 1].time - point.time;
-    weighted += point.price * duration;
-    total += duration;
-  });
-
-  return total > 0 ? weighted / total : points[0].price;
-}
-
-function buildVerdict(rows, stores, period, windowStart) {
-  const points = rows.map((row) => ({
-    time: row.time,
-    price: pricesIn(row, stores)[0].price,
-  }));
-  const current = points.at(-1).price;
-  const prices = points.map((point) => point.price);
-  const min = Math.min(...prices);
-  const max = Math.max(...prices);
-  const dataStart = points[0].time;
-  const periodText =
-    dataStart > windowStart
-      ? `desde ${shortDayFormatter.format(dataStart)}`
-      : `nos últimos ${period.days} dias`;
-
-  if (min === max) {
-    return {
-      tone: "neutral",
-      text: `Menor preço estável ${periodText}. Ainda não há variações para comparar.`,
-    };
-  }
-
-  const average = averagePrice(points);
-
-  if (current <= min) {
-    return { tone: "good", text: `Sim! É o menor preço ${periodText}.` };
-  }
-
-  if (current < average) {
-    return {
-      tone: "good",
-      text: `Bom preço: abaixo da média de ${priceFormatter.format(average)} ${periodText}.`,
-    };
-  }
-
-  return {
-    tone: "bad",
-    text: `Ainda não: acima da média de ${priceFormatter.format(average)} ${periodText}.`,
-  };
-}
-
 // Junta tudo o que o gráfico precisa para o período escolhido.
 export function buildChart(allRows, stores, loadedAt, period) {
   if (allRows.length === 0) return null;
@@ -268,7 +202,6 @@ export function buildChart(allRows, stores, loadedAt, period) {
     current,
     timeTicks: buildTimeTicks(rows),
     priceTicks: buildPriceTicks(allPrices),
-    verdict: buildVerdict(rows, stores, period, windowStart),
   };
 }
 
