@@ -26,8 +26,8 @@ function HistoryTable({ stores }) {
           </tr>
         </thead>
         <tbody className="tabular-nums">
-          {rows.map((row) => (
-            <tr key={`${row.store}-${row.time}`} className="border-t border-white/5">
+          {rows.map((row, index) => (
+            <tr key={index} className="border-t border-white/5">
               <td className="py-2 pr-4 text-slate-400">{fullDateFormatter.format(row.time)}</td>
               <td className="py-2 pr-4">
                 <span className="flex items-center gap-2 text-slate-300">

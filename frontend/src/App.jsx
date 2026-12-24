@@ -6,6 +6,7 @@ import FeaturedOffer from "./components/FeaturedOffer";
 import CategoryFilter from "./components/CategoryFilter";
 import OfferRow from "./components/OfferRow";
 import PurchasesSection from "./components/PurchasesSection";
+import ProductsSection from "./components/ProductsSection";
 
 function App() {
   const [query, setQuery] = useState("");
@@ -21,6 +22,7 @@ function App() {
   const [isLoading, setIsLoading] = useState(true);
   const [error, setError] = useState("");
   const [expandedProductId, setExpandedProductId] = useState(null);
+  const [purchasesVersion, setPurchasesVersion] = useState(0);
   useEffect(() => {
     localStorage.setItem("barganha:favorites", JSON.stringify(favorites));
   }, [favorites]);
@@ -150,7 +152,8 @@ function App() {
         </div>
       </section>
 
-      <PurchasesSection />
+      <PurchasesSection onChange={() => setPurchasesVersion((version) => version + 1)} />
+      <ProductsSection version={purchasesVersion} />
 
       <section id="ofertas" className="mx-auto max-w-7xl px-5 py-14">
         <div className="flex flex-col justify-between gap-6 border-b border-white/10 pb-6 md:flex-row md:items-end">

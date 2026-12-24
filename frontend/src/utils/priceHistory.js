@@ -11,8 +11,7 @@ export const GRID = "rgba(255, 255, 255, 0.07)";
 export const MUTED = "#7d8590";
 export const PRICE_UP = "#ec835a";
 
-// Cada loja tem sempre a mesma cor, independente da ordem ou de quais lojas
-// aparecem no produto. Paleta validada para daltonismo no fundo escuro; o nome
+// As lojas de exemplo têm cor fixa. Paleta validada para daltonismo no fundo escuro; o nome
 // da loja na legenda e no tooltip é a codificação secundária.
 const STORE_COLORS = {
   Amazon: "#3987e5",
@@ -20,13 +19,24 @@ const STORE_COLORS = {
   Magalu: "#199e70",
   "Mercado Livre": "#c98500",
 };
-const FALLBACK_COLORS = ["#d55181", "#0ca30c", "#9085e9", "#e66767"];
+const MARKET_COLORS = [
+  ...Object.values(STORE_COLORS),
+  "#d55181",
+  "#0ca30c",
+  "#9085e9",
+  "#e66767",
+];
+const marketColors = new Map();
 
+// Cada mercado novo pega a próxima cor livre e fica com ela até recarregar a página.
+// shortcut: a partir do 9º mercado as cores se repetem; aumentar a paleta se precisar.
 export function storeColor(store) {
   if (STORE_COLORS[store]) return STORE_COLORS[store];
 
-  const hash = [...store].reduce((total, char) => total + char.charCodeAt(0), 0);
-  return FALLBACK_COLORS[hash % FALLBACK_COLORS.length];
+  if (!marketColors.has(store)) {
+    marketColors.set(store, MARKET_COLORS[marketColors.size % MARKET_COLORS.length]);
+  }
+  return marketColors.get(store);
 }
 
 export const PERIODS = [
@@ -47,26 +57,22 @@ export const priceFormatter = new Intl.NumberFormat("pt-BR", {
   currency: "BRL",
 });
 
+// Mostra os centavos só quando existem: "380", mas "5,50".
 export const axisPriceFormatter = new Intl.NumberFormat("pt-BR", {
-  maximumFractionDigits: 0,
+  minimumFractionDigits: 2,
+  maximumFractionDigits: 2,
+  trailingZeroDisplay: "stripIfInteger",
 });
 
 export const fullDateFormatter = new Intl.DateTimeFormat("pt-BR", {
   day: "2-digit",
   month: "2-digit",
   year: "numeric",
-  hour: "2-digit",
-  minute: "2-digit",
 });
 
 const shortDayFormatter = new Intl.DateTimeFormat("pt-BR", {
   day: "2-digit",
   month: "2-digit",
-});
-
-const hourFormatter = new Intl.DateTimeFormat("pt-BR", {
-  hour: "2-digit",
-  minute: "2-digit",
 });
 
 const monthFormatter = new Intl.DateTimeFormat("pt-BR", { month: "short" });
@@ -76,7 +82,7 @@ function formatMonth(time) {
   return month.charAt(0).toUpperCase() + month.slice(1);
 }
 
-// Os rótulos vão até o minuto: agrupar por minuto evita pontos repetidos
+// Agrupar por minuto evita pontos repetidos
 // (ex.: lojas registradas com milissegundos de diferença).
 export const toMinute = (time) => Math.floor(time / MINUTE) * MINUTE;
 
@@ -179,11 +185,8 @@ function buildPriceTicks(prices) {
 // sem repetir rótulo: no modo mês fica só o primeiro ponto de cada mês.
 function buildTimeTicks(rows) {
   const span = rows.at(-1).time - rows[0].time;
-  const format = (row) => {
-    if (span >= 60 * DAY) return formatMonth(row.time);
-    if (span >= DAY) return shortDayFormatter.format(row.time);
-    return row.isNow ? "Agora" : hourFormatter.format(row.time);
-  };
+  const format = (row) =>
+    span >= 60 * DAY ? formatMonth(row.time) : shortDayFormatter.format(row.time);
 
   const labels = new Map();
   rows.forEach((row) => {

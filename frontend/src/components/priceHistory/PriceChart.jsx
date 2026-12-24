@@ -1,3 +1,4 @@
+import { useId } from "react";
 import {
   Area,
   CartesianGrid,
@@ -18,12 +19,12 @@ import {
 import ChartTooltip from "./ChartTooltip";
 
 // O gráfico em si: uma linha em degrau por loja
-function PriceChart({ productId, chart, stores }) {
+function PriceChart({ chart, stores }) {
   const { rows, current, timeTicks, priceTicks } = chart;
   const lastIndex = rows.length - 1;
   const lowest = current[0];
   const hasComparison = current.length > 1;
-  const gradientId = `lowest-fill-${productId}`;
+  const gradientId = useId();
 
   // A loja mais barata é desenhada por último (por cima) e ganha a área preenchida.
   const drawOrder = [...current].reverse().map((item) => item.store);

@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useState } from "react";
-import { fetchPriceHistory } from "../services/offers";
+import { fetchPriceHistory } from "../services/products";
 import {
   PERIODS,
   VERDICT_STYLES,
@@ -26,7 +26,7 @@ function Card({ productName, children }) {
   );
 }
 
-function PriceHistoryChart({ productId, productName }) {
+function PriceHistoryChart({ resource, productId, productName }) {
   const [history, setHistory] = useState({ stores: [], loadedAt: 0 });
   const [isLoading, setIsLoading] = useState(true);
   const [error, setError] = useState("");
@@ -36,7 +36,7 @@ function PriceHistoryChart({ productId, productName }) {
   useEffect(() => {
     let active = true;
 
-    fetchPriceHistory(productId)
+    fetchPriceHistory(resource, productId)
       .then((result) => {
         if (active) {
           setHistory({
@@ -55,7 +55,7 @@ function PriceHistoryChart({ productId, productName }) {
     return () => {
       active = false;
     };
-  }, [productId]);
+  }, [resource, productId]);
 
   const { stores, loadedAt } = history;
   const period = PERIODS.find((item) => item.id === periodId);
@@ -83,13 +83,24 @@ function PriceHistoryChart({ productId, productName }) {
     <Card productName={productName}>
       <div className="flex items-start justify-between gap-4">
         <div>
-          <h3 className="mt-1 text-xl font-bold text-slate-100">Está realmente barato?</h3>
-          <p className="mt-1.5 text-xs text-slate-400">
-            <span className="mr-1.5 font-bold" style={{ color: verdictStyle.color }}>
-              {verdictStyle.icon}
-            </span>
-            {verdict.text}
-          </p>
+          {resource === "products" ? (
+            <>
+              <h3 className="mt-1 text-xl font-bold text-slate-100">Onde sai mais barato?</h3>
+              <p className="mt-1.5 text-xs text-slate-400">
+                Compara o último preço que você pagou em cada mercado.
+              </p>
+            </>
+          ) : (
+            <>
+              <h3 className="mt-1 text-xl font-bold text-slate-100">Está realmente barato?</h3>
+              <p className="mt-1.5 text-xs text-slate-400">
+                <span className="mr-1.5 font-bold" style={{ color: verdictStyle.color }}>
+                  {verdictStyle.icon}
+                </span>
+                {verdict.text}
+              </p>
+            </>
+          )}
         </div>
         <button
           type="button"
@@ -120,7 +131,7 @@ function PriceHistoryChart({ productId, productName }) {
       ) : (
         <>
           <PeriodSelector periodId={periodId} onChange={setPeriodId} />
-          <PriceChart productId={productId} chart={chart} stores={stores} />
+          <PriceChart chart={chart} stores={stores} />
         </>
       )}
 

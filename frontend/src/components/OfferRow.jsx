@@ -72,7 +72,7 @@ function OfferRow({ offer, isFavorite, isExpanded, onToggleFavorite, onToggleCom
               </div>
             ))}
           </div>
-          <PriceHistoryChart productId={offer.id} productName={offer.product} />
+          <PriceHistoryChart resource="offers" productId={offer.id} productName={offer.product} />
         </div>
       )}
     </article>

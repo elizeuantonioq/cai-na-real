@@ -24,9 +24,9 @@ function StatBox({ label, value, store, accent }) {
 // Cartões de menor preço, maior preço e diferença
 function PriceSummary({ lowest, highest, hasComparison }) {
   return (
-    <div className={`mt-5 grid gap-3 ${hasComparison ? "grid-cols-3" : "grid-cols-1"}`}>
+    <div className={`mt-5 grid gap-3 ${hasComparison ? "sm:grid-cols-3" : ""}`}>
       <StatBox
-        label={hasComparison ? "Menor preço agora" : "Preço agora"}
+        label={hasComparison ? "Menor preço" : "Último preço"}
         value={priceFormatter.format(lowest.price)}
         store={lowest.store}
         accent
@@ -34,7 +34,7 @@ function PriceSummary({ lowest, highest, hasComparison }) {
       {hasComparison && (
         <>
           <StatBox
-            label="Maior preço agora"
+            label="Maior preço"
             value={priceFormatter.format(highest.price)}
             store={highest.store}
           />

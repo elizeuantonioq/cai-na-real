@@ -4,7 +4,7 @@ import { formatDay } from "../utils/purchases";
 import PurchaseForm from "./PurchaseForm";
 import PurchaseList from "./PurchaseList";
 
-function PurchasesSection() {
+function PurchasesSection({ onChange }) {
   const [purchases, setPurchases] = useState(null);
   const [error, setError] = useState("");
 
@@ -23,13 +23,18 @@ function PurchasesSection() {
     loadPurchases();
   }, [loadPurchases]);
 
+  function refresh() {
+    onChange();
+    return loadPurchases();
+  }
+
   async function handleDelete(purchase) {
     const day = formatDay(purchase.purchased_on);
     if (!window.confirm(`Apagar a compra de ${day} em ${purchase.market}?`)) return;
 
     try {
       await deletePurchase(purchase.id);
-      await loadPurchases();
+      await refresh();
     } catch (deleteError) {
       setError(deleteError.message);
     }
@@ -45,7 +50,7 @@ function PurchasesSection() {
       </div>
 
       <div className="mt-5 grid items-start gap-8 lg:grid-cols-[1.5fr_1fr]">
-        <PurchaseForm onSaved={loadPurchases} />
+        <PurchaseForm onSaved={refresh} />
 
         <div className="min-w-0">
           <h3 className="mb-4 text-lg font-bold">Compras registradas</h3>
