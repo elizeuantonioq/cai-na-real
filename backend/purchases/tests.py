@@ -40,6 +40,13 @@ class PurchasesApiTests(TestCase):
         self.assertEqual(Market.objects.count(), 1)
         self.assertEqual(Product.objects.count(), 1)
 
+    def test_reuses_accented_names_ignoring_case(self):
+        self.buy(market="São João", items=[{"product": "Café Pilão", "unit_price": 20}])
+        self.buy(market="SÃO JOÃO", items=[{"product": "CAFÉ PILÃO", "unit_price": 22}])
+
+        self.assertEqual(Market.objects.get().name, "São João")
+        self.assertEqual(Product.objects.get().name, "Café Pilão")
+
     def test_rejects_invalid_purchases_without_saving_anything(self):
         tomorrow = (timezone.localdate() + timedelta(days=1)).isoformat()
 

@@ -10,7 +10,12 @@ from .models import Market, Product, Purchase, PurchaseItem
 def get_or_create_by_name(model, name):
     """Reaproveita o registro mesmo que mudem maiúsculas ou espaços."""
     name = " ".join(name.split())
-    return model.objects.filter(name__iexact=name).first() or model.objects.create(name=name)
+    # O iexact do SQLite não ignora maiúsculas em letras com acento ("Café" e "CAFÉ").
+    # shortcut: lê todos os nomes a cada busca; com milhares, guardar o nome normalizado.
+    for record in model.objects.all():
+        if record.name.casefold() == name.casefold():
+            return record
+    return model.objects.create(name=name)
 
 
 class PurchaseItemSerializer(serializers.ModelSerializer):
