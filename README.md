@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="https://readme-typing-svg.demolab.com?font=Fira+Code&weight=700&size=38&duration=3000&pause=1200&color=B5E549&center=true&vCenter=true&width=650&lines=Barganha.io" alt="Barganha.io" />
+  <img src="https://readme-typing-svg.demolab.com?font=Fira+Code&weight=700&size=38&duration=3000&pause=1200&color=B5E549&center=true&vCenter=true&width=650&lines=Cai+na+Real" alt="Cai na Real" />
 </p>
 
 <p align="center">
@@ -9,28 +9,36 @@
   <img src="https://img.shields.io/badge/Django%20REST-FF1709?style=for-the-badge&logo=django&logoColor=white" alt="Django REST Framework" />
 </p>
 
-<p align="center"><strong>Compare o preço de um produto em várias lojas e acompanhe como ele muda.</strong></p>
+<p align="center"><strong>Descubra quanto subiu o que você compra no mercado.</strong></p>
 <p align="center">Projeto pessoal de <a href="https://github.com/elizeuantonioq">Elizeu Antonio</a></p>
 
 <hr />
 
 ## Sobre
 
-O Barganha.io é um protótipo full stack de comparação de preços. Você busca um produto e vê, lado a lado, quanto ele custa em cada loja, qual é a oferta mais barata, quanto se economiza em relação ao preço anterior e como o preço variou ao longo do tempo.
+O Cai na Real ajuda você a descobrir a sua própria inflação. A ideia é registrar as compras de mercado e ver quanto subiu cada produto, em qual mercado ele sai mais barato e se o preço de hoje está caro comparado ao que você já pagou.
 
 > [!NOTE]
-> **Os dados são de demonstração.** Os produtos, lojas e preços são fictícios e ficam salvos no banco local. O projeto ainda não consulta lojas reais, não atualiza preços sozinho, não tem contas de usuário e não envia alertas.
+> **O projeto está em transição.** Ele começou como um comparador de preços entre lojas chamado Barganha.io. A API de compras já funciona, mas a tela ainda mostra a versão antiga, com produtos e preços fictícios.
 
-## Em desenvolvimento: detector de promoção falsa
+## Em desenvolvimento
 
-O projeto está mudando de direção. A próxima versão vai acompanhar o preço de anúncios do Mercado Livre todos os dias, pela API oficial e só com acesso de leitura, e mostrar quais promoções são reais e quais tiveram o preço inflado antes do desconto.
-
-- [ ] Integração com a API do Mercado Livre
-- [ ] Coleta automática diária de preços
+- [x] API para cadastrar compras e ver o histórico de preços por mercado
+- [ ] Tela para cadastrar e listar as compras
+- [ ] Tela de produtos com a variação de preço
+- [ ] Leitura do texto da nota fiscal (NFC-e)
+- [ ] Inflação pessoal comparada com o IPCA
 - [ ] Site no ar
-- [ ] Ranking público de promoções falsas
 
 ## Funcionalidades
+
+**API de compras (versão nova)**
+
+- Cadastro de compras com mercado, data, quantidade e preço de cada item.
+- Variação entre o primeiro e o último preço de cada produto.
+- Histórico de preços por mercado.
+
+**Tela atual (versão antiga, com dados de demonstração)**
 
 - **Busca** por nome do produto, modelo, categoria ou loja.
 - **Comparação entre lojas**, com as ofertas ordenadas do menor para o maior preço e a diferença de cada uma para a mais barata.
@@ -51,10 +59,11 @@ O projeto está mudando de direção. A próxima versão vai acompanhar o preço
 ## Estrutura
 
 ```
-Barganha.io/
+cai-na-real/
 ├── backend/
 │   ├── config/            # settings, urls, wsgi/asgi
-│   └── promo_alerts/      # modelos, API, admin, testes e comando de dados demo
+│   ├── purchases/         # compras: modelos, API, admin e testes
+│   └── promo_alerts/      # versão antiga: ofertas e dados de demonstração
 ├── frontend/
 │   └── src/
 │       ├── components/    # Header, SearchForm, OfferRow, PriceHistoryChart...
@@ -106,7 +115,7 @@ npm run dev
 
 Abra **http://localhost:5173**.
 
-> No VS Code, a tarefa **"Rodar Barganha.io"** (`Terminal → Run Task`) sobe o backend e o frontend juntos, depois que o ambiente virtual estiver criado.
+> No VS Code, a tarefa **"Rodar Cai na Real"** (`Terminal → Run Task`) sobe o backend e o frontend juntos, depois que o ambiente virtual estiver criado.
 
 ### 3. Painel administrativo (opcional)
 
@@ -125,6 +134,10 @@ URL base: `http://127.0.0.1:8000/api`
 | GET    | `/health/`                       | Verifica se a API está no ar                                     |
 | GET    | `/offers/search/?q=<termo>`      | Busca produtos por nome, modelo, categoria ou loja (sem `q`, retorna todos) |
 | GET    | `/offers/<id>/history/`          | Histórico de preços do produto, agrupado por loja                |
+| GET, POST | `/purchases/`                 | Lista as compras ou cadastra uma nova                            |
+| GET, DELETE | `/purchases/<id>/`          | Mostra ou apaga uma compra                                       |
+| GET    | `/products/`                     | Produtos comprados, com primeiro preço, último preço e variação  |
+| GET    | `/products/<id>/history/`        | Preços do produto, agrupados por mercado                         |
 
 Exemplo: `http://127.0.0.1:8000/api/offers/search/?q=monitor`
 
@@ -145,23 +158,13 @@ As variáveis do Django são lidas do ambiente. Para o frontend, crie `frontend/
 ## Testes
 
 ```powershell
-python backend/manage.py test promo_alerts
+python backend/manage.py test promo_alerts purchases
 cd frontend
 npm run lint
 npm run build
 ```
 
-Os testes do backend cobrem a busca, a ordenação das ofertas, o registro automático do histórico, o endpoint de histórico e o comando de dados de demonstração.
-
-## Próximos passos
-
-- [x] Modelos de produto e oferta no banco
-- [x] Cadastro pelo painel administrativo
-- [x] Histórico de preços com gráfico
-- [ ] Integrar fontes reais de preços, mostrando a origem e o horário de cada preço
-- [ ] Contas de usuário e favoritos salvos no servidor
-- [ ] Alertas de queda de preço
-- [ ] Publicar a interface e a API online
+Os testes do backend cobrem o cadastro de compras, a busca, a ordenação das ofertas, o registro automático do histórico, o endpoint de histórico e o comando de dados de demonstração.
 
 ## Antes de publicar
 

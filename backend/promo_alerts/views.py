@@ -11,7 +11,7 @@ def health_check(request):
     return Response(
         {
             "status": "ok",
-            "service": "Barganha.io API",
+            "service": "Cai na Real API",
         }
     )
 

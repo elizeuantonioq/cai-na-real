@@ -137,7 +137,7 @@ function PriceHistoryChart({ productId, productName }) {
             </li>
           ))}
         </ul>
-        <p className="mt-2 text-[11px] text-slate-500">Preços encontrados pelo Barganha.io</p>
+        <p className="mt-2 text-[11px] text-slate-500">Preços registrados no Cai na Real</p>
       </div>
     </Card>
   );

@@ -11,12 +11,17 @@
       "label": "Frontend",
       "type": "shell",
       "command": "npm run dev",
-      "options": { "cwd": "${workspaceFolder}/frontend" },
+      "options": {
+        "cwd": "${workspaceFolder}/frontend"
+      },
       "isBackground": true
     },
     {
-      "label": "Rodar Barganha.io",
-      "dependsOn": ["Backend", "Frontend"],
+      "label": "Rodar Cai na Real",
+      "dependsOn": [
+        "Backend",
+        "Frontend"
+      ],
       "problemMatcher": []
     }
   ]
