@@ -5,6 +5,7 @@ import SearchForm from "./components/SearchForm";
 import FeaturedOffer from "./components/FeaturedOffer";
 import CategoryFilter from "./components/CategoryFilter";
 import OfferRow from "./components/OfferRow";
+import PurchasesSection from "./components/PurchasesSection";
 
 function App() {
   const [query, setQuery] = useState("");
@@ -148,6 +149,8 @@ function App() {
           {featuredOffer && <FeaturedOffer offer={featuredOffer} />}
         </div>
       </section>
+
+      <PurchasesSection />
 
       <section id="ofertas" className="mx-auto max-w-7xl px-5 py-14">
         <div className="flex flex-col justify-between gap-6 border-b border-white/10 pb-6 md:flex-row md:items-end">
